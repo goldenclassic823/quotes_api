@@ -15,23 +15,30 @@ export class QuotesController {
   constructor(private readonly quotesService: QuotesService) {}
 
   @Post()
-  createQuote(@Body() createQuoteDto: CreateQuoteDto) {
+  async createQuote(@Body() createQuoteDto: CreateQuoteDto) {
     return this.quotesService.create(createQuoteDto);
   }
+
   @Get()
-  findAllQuotes() {
+  async findAllQuotes() {
     return this.quotesService.findAll();
   }
+
   @Get(':id')
-  findQuoteById(@Param('id') id: string) {
-    return this.quotesService.findById(Number(id));
+  async findQuoteById(@Param('id') id: string) {
+    return this.quotesService.findById(id);
   }
+
   @Patch(':id')
-  updateMe(@Param('id') id: string, @Body() updateQuoteDto: CreateQuoteDto) {
-    return this.quotesService.updateMe(Number(id), updateQuoteDto);
+  async updateMe(
+    @Param('id') id: string,
+    @Body() updateQuoteDto: CreateQuoteDto,
+  ) {
+    return this.quotesService.updateMe(id, updateQuoteDto);
   }
+
   @Delete(':id')
-  deleteQuote(@Param('id') id: string) {
-    return this.quotesService.remove(Number(id));
+  async deleteQuote(@Param('id') id: string) {
+    return this.quotesService.remove(id);
   }
 }
